@@ -1,0 +1,38 @@
+# Port GitHub Integration Configuration
+# This file tells Port how to sync skills and plugins from this repository
+
+resources:
+  # Sync individual skills from the skills/ directory
+  - kind: files
+    selector:
+      paths:
+        - skills/*/SKILL.md
+    port:
+      entity:
+        mappings:
+          - identifier: '{{ file.name | replace(".SKILL.md", "") }}'
+            title: '{{ file.name | replace(".SKILL.md", "") }}'
+            blueprint: ai_skill
+            properties:
+              skill_name: '{{ file.name | replace(".SKILL.md", "") }}'
+              file_path: '{{ file.path }}'
+              repository_url: '{{ repo_url }}'
+
+  # Sync plugin manifest
+  - kind: files
+    selector:
+      paths:
+        - .claude-plugin/plugin.json
+    port:
+      entity:
+        mappings:
+          - identifier: '{{ file.content.name }}'
+            title: '{{ file.content.name }}'
+            blueprint: ai_plugin
+            properties:
+              plugin_name: '{{ file.content.name }}'
+              description: '{{ file.content.description }}'
+              version: '{{ file.content.version }}'
+              author: '{{ file.content.author.name }}'
+              homepage: '{{ file.content.homepage }}'
+              repository_url: '{{ repo_url }}'
