@@ -1,0 +1,44 @@
+{
+  "name": "agent-drift",
+  "description": "Monitor AI agent behavior against established baselines",
+  "enabled": false,
+  "schedule": "daily",
+  "rules": [
+    {
+      "id": "latency-increase",
+      "agent": "*",
+      "metric": "avg_latency_ms",
+      "baseline_type": "rolling_7day",
+      "deviation_threshold": 0.25,
+      "action": "flag",
+      "targets": ["slack://platform-ops"]
+    },
+    {
+      "id": "error-rate-increase",
+      "agent": "*",
+      "metric": "error_rate",
+      "baseline_type": "rolling_7day",
+      "deviation_threshold": 0.1,
+      "action": "alert",
+      "targets": ["slack://platform-ops", "email://on-call"]
+    },
+    {
+      "id": "throughput-drop",
+      "agent": "*",
+      "metric": "requests_per_minute",
+      "baseline_type": "rolling_7day",
+      "deviation_threshold": -0.3,
+      "action": "alert",
+      "targets": ["pagerduty://platform-oncall"]
+    },
+    {
+      "id": "output-quality-degradation",
+      "agent": "*",
+      "metric": "avg_output_score",
+      "baseline_type": "rolling_30day",
+      "deviation_threshold": -0.15,
+      "action": "flag",
+      "targets": ["slack://ai-quality"]
+    }
+  ]
+}

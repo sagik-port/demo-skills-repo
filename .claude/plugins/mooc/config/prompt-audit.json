@@ -1,0 +1,41 @@
+{
+  "name": "prompt-audit",
+  "description": "Log and audit prompt template changes",
+  "enabled": false,
+  "rules": [
+    {
+      "id": "prompt-created",
+      "trigger": "entity_created",
+      "entity_type": "prompt_template",
+      "action": "log",
+      "targets": ["slack://audit-log"],
+      "log_fields": ["name", "version", "created_by", "created_at", "tags"]
+    },
+    {
+      "id": "prompt-updated",
+      "trigger": "entity_updated",
+      "entity_type": "prompt_template",
+      "action": "log",
+      "targets": ["slack://audit-log"],
+      "log_fields": ["name", "version", "updated_by", "updated_at", "diff_summary"]
+    },
+    {
+      "id": "prompt-promoted-to-prod",
+      "trigger": "status_changed",
+      "entity_type": "prompt_template",
+      "status_from": "staging",
+      "status_to": "production",
+      "action": "notify",
+      "targets": ["slack://ai-quality", "email://team-lead"],
+      "message_template": "Prompt '{{name}}' v{{version}} promoted to production by {{user}}"
+    },
+    {
+      "id": "prompt-rollback",
+      "trigger": "version_reverted",
+      "entity_type": "prompt_template",
+      "action": "alert",
+      "targets": ["slack://audit-log", "pagerduty://platform-oncall"],
+      "message_template": "PROMPT ROLLBACK: {{name}} reverted from v{{current}} to v{{previous}} by {{user}}"
+    }
+  ]
+}

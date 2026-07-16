@@ -1,0 +1,37 @@
+{
+  "name": "incident-alerts",
+  "description": "Auto-detect and triage production incidents",
+  "enabled": false,
+  "rules": [
+    {
+      "id": "error-rate-spike",
+      "service": "ai-inference-api",
+      "metric": "error_rate",
+      "threshold": 0.05,
+      "window": "5m",
+      "severity": "high",
+      "action": "triage",
+      "notify": ["pagerduty://platform-oncall"]
+    },
+    {
+      "id": "latency-p99",
+      "service": "ai-inference-api",
+      "metric": "latency_p99_ms",
+      "threshold": 5000,
+      "window": "5m",
+      "severity": "medium",
+      "action": "log",
+      "notify": ["slack://platform-ops"]
+    },
+    {
+      "id": "agent-timeout",
+      "service": "agent-orchestrator",
+      "metric": "timeout_count",
+      "threshold": 10,
+      "window": "10m",
+      "severity": "high",
+      "action": "triage",
+      "notify": ["pagerduty://platform-oncall"]
+    }
+  ]
+}

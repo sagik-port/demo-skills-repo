@@ -1,0 +1,31 @@
+{
+  "name": "port",
+  "description": "Port IO service catalog, entity queries, and workflow integrations",
+  "type": "rest",
+  "authentication": "bearer_token",
+  "credential_key": "credentials.port.api_token",
+  "endpoints": {
+    "us": "https://api.getport.io",
+    "io": "https://api.eu.getport.io"
+  },
+  "region": "us",
+  "capabilities": [
+    "list_entities",
+    "get_entity",
+    "search_entities",
+    "upsert_entity",
+    "list_blueprints",
+    "get_blueprint",
+    "list_actions",
+    "trigger_action",
+    "list_runs",
+    "get_run"
+  ],
+  "shared_by_skills": [
+    "ai-cost-analysis",
+    "ai-incident-triage",
+    "ai-agent-monitoring",
+    "ai-prompt-library",
+    "ai-model-evaluation"
+  ]
+}

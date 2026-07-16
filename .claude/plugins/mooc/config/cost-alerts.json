@@ -1,0 +1,36 @@
+{
+  "name": "cost-alerts",
+  "description": "Monitor team and agent spend against baselines",
+  "enabled": false,
+  "schedule": "daily",
+  "rules": [
+    {
+      "id": "team-monthly-threshold",
+      "scope": "team",
+      "metric": "cost_usd",
+      "threshold": 10000,
+      "period": "month",
+      "action": "alert",
+      "targets": ["slack://cost-watchers"]
+    },
+    {
+      "id": "agent-daily-anomaly",
+      "scope": "agent",
+      "metric": "cost_usd",
+      "threshold_type": "percentile",
+      "threshold": 95,
+      "period": "day",
+      "action": "alert",
+      "targets": ["slack://cost-watchers"]
+    },
+    {
+      "id": "model-cost-spike",
+      "scope": "model",
+      "metric": "cost_usd",
+      "change_threshold": 0.5,
+      "period": "week",
+      "action": "flag",
+      "targets": ["slack://platform-ops"]
+    }
+  ]
+}
