@@ -1,40 +1,86 @@
-# Demo Skills Repo
+# AI Platform Ops
 
-A reference implementation of the Claude Code skills pattern, organized around AI platform workflows.
+Claude Code plugin for AI platform operations: comprehensive toolkit for managing AI agents, costs, incidents, and prompts at scale with Port integration.
 
 ## What's here
 
-Each skill lives under `.claude/skills/<name>/` and contains:
+This repository is a Claude Code plugin containing 5 operational skills bundled together for managing AI infrastructure:
 
-- `SKILL.md`: frontmatter (name, description, tags) plus step-by-step instructions
-- `references/`: supporting docs the skill loads at runtime (optional)
+- **Cost Analysis**: Query and break down AI token spend by team, model, and use case
+- **Incident Triage**: Diagnose and triage production incidents; find runbooks and owners
+- **Agent Monitoring**: Monitor agent health, performance, and behavioral drift
+- **Prompt Library**: Search, version, and manage prompt templates
+- **Model Evaluation**: Run structured evaluations and track model quality over time
 
-Skills are invoked via `Skill` tool calls in Claude Code. The `description` field in the frontmatter is used for trigger matching, so it should be dense with realistic trigger phrases.
+## Installation
 
-## Skills in this repo
-
-| Skill | What it does |
-|-------|-------------|
-| [`ai-agent-monitoring`](.claude/skills/ai-agent-monitoring/) | Surface health and drift signals for deployed AI agents in Port |
-| [`ai-prompt-library`](.claude/skills/ai-prompt-library/) | Search, add, and version prompt templates stored in Port |
-| [`ai-model-evaluation`](.claude/skills/ai-model-evaluation/) | Run structured evals on model outputs and log results |
-| [`ai-cost-analysis`](.claude/skills/ai-cost-analysis/) | Query and break down AI token spend by team, model, and use case |
-| [`ai-incident-triage`](.claude/skills/ai-incident-triage/) | Triage AI-related production incidents using Port's catalog and runbooks |
-
-## Skill structure
-
-```
-.claude/skills/
-  <skill-name>/
-    SKILL.md             # required: frontmatter + instructions
-    references/          # optional: supporting docs loaded by the skill
-      <topic>.md
+```bash
+claude plugin install ai-platform-ops
 ```
 
-## Adding a skill
+Or load locally during development:
+```bash
+claude --plugin-dir ./
+```
 
-1. Create `.claude/skills/<your-skill-name>/SKILL.md`.
-2. Fill in the frontmatter (`name`, `description`, `tags`).
-3. Write the instructions. Step-by-step, table-driven where possible.
-4. Add reference files under `references/` if the skill needs supporting content.
-5. Open a PR. The skill is active once merged to `main`.
+## Usage
+
+All skills are available via Claude Code when the plugin is installed:
+
+```
+/ai-cost-analysis
+/ai-incident-triage
+/ai-agent-monitoring
+/ai-prompt-library
+/ai-model-evaluation
+```
+
+## Repository structure
+
+```
+.
+├── .claude-plugin/
+│   └── plugin.json              # Plugin metadata
+├── .mcp.json                    # MCP server config (Port)
+├── skills/
+│   ├── ai-cost-analysis/
+│   ├── ai-incident-triage/
+│   ├── ai-agent-monitoring/
+│   ├── ai-prompt-library/
+│   └── ai-model-evaluation/
+│       └── SKILL.md             # Each skill has a SKILL.md file
+└── README.md                    # This file
+```
+
+## Configuration
+
+### Port API credentials
+
+Add to `.claude/settings.json`:
+
+```json
+{
+  "credentials": {
+    "port": {
+      "client_id": "your-port-client-id",
+      "client_secret": "your-port-client-secret"
+    }
+  }
+}
+```
+
+To find your credentials:
+1. Log into Port
+2. Go to Settings → API → Create new API consumer
+3. Copy client ID and secret
+4. Add to settings.json
+
+## Support
+
+- Documentation: https://docs.getport.io
+- Issues: https://github.com/sagik-port/demo-skills-repo/issues
+- Contact: platform-team@port.io
+
+## License
+
+MIT

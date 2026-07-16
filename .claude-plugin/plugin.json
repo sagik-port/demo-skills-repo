@@ -1,0 +1,11 @@
+{
+  "name": "ai-platform-ops",
+  "description": "AI Platform Operations Center - comprehensive toolkit for managing AI agents, costs, incidents, and prompts at scale with Port integration",
+  "version": "1.0.0",
+  "author": {
+    "name": "Platform Team"
+  },
+  "homepage": "https://github.com/sagik-port/demo-skills-repo",
+  "repository": "https://github.com/sagik-port/demo-skills-repo",
+  "license": "MIT"
+}
