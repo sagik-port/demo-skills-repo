@@ -1,74 +1,88 @@
 # AI Platform Ops - Multi-Plugin Repository
 
-A collection of Claude Code plugins for AI platform operations, defined in a single `.claude-plugin/plugin.json` manifest.
+A collection of Claude Code plugins for AI platform operations. This repository contains multiple specialized plugins for different aspects of AI infrastructure management.
 
 ## Available Plugins
 
-### 1. **AI Platform Ops** (Unified - 5 skills)
-Complete toolkit for AI infrastructure management.
+### 1. **AI Operations** (`ai-operations`)
+Operational and monitoring toolkit for managing AI infrastructure in production.
 
 **Skills:**
-- `/ai-cost-analysis` — Query and break down AI token spend
-- `/ai-incident-triage` — Diagnose and triage production incidents
-- `/ai-agent-monitoring` — Monitor agent health and performance
-- `/ai-prompt-library` — Search and manage prompt templates
-- `/ai-model-evaluation` — Run evaluations and track model quality
-
-**Installation:**
-```bash
-claude plugin install ai-platform-ops
-```
-
-### 2. **AI Operations** (3 skills - Operational focus)
-Reactive workflows for production management.
-
-**Skills:**
-- `/ai-cost-analysis` — Cost analysis and monitoring
-- `/ai-incident-triage` — Incident diagnosis and triage
-- `/ai-agent-monitoring` — Agent health monitoring
+- `/ai-operations:ai-cost-analysis` — Query and break down AI token spend by team, model, and use case
+- `/ai-operations:ai-incident-triage` — Diagnose and triage production incidents; find runbooks and owners
+- `/ai-operations:ai-agent-monitoring` — Monitor agent health, performance, and behavioral drift
 
 **Installation:**
 ```bash
 claude plugin install ai-operations
 ```
 
-### 3. **AI Assets** (2 skills - Asset management)
-Proactive workflows for prompt and model management.
+### 2. **AI Assets** (`ai-assets`)
+Asset management toolkit for organizing and evaluating AI models and prompts.
 
 **Skills:**
-- `/ai-prompt-library` — Prompt template management
-- `/ai-model-evaluation` — Model evaluation and benchmarking
+- `/ai-assets:ai-prompt-library` — Search, version, and manage prompt templates
+- `/ai-assets:ai-model-evaluation` — Run structured evaluations and track model quality over time
 
 **Installation:**
 ```bash
 claude plugin install ai-assets
 ```
 
-## Distribution Strategy
+### 3. **AI Platform Ops** (`ai-platform-ops`)
+Unified plugin containing all 5 skills in one package.
 
-- **AI Operations (3 skills)**: Operational/reactive workflows
-- **AI Assets (2 skills)**: Asset/proactive workflows
-- **AI Platform Ops (5 skills)**: Complete unified package
+**Skills:**
+- `/ai-platform-ops:ai-cost-analysis`
+- `/ai-platform-ops:ai-incident-triage`
+- `/ai-platform-ops:ai-agent-monitoring`
+- `/ai-platform-ops:ai-prompt-library`
+- `/ai-platform-ops:ai-model-evaluation`
 
-Choose the plugin that matches your use case, or install the unified plugin for all capabilities.
+**Installation:**
+```bash
+claude plugin install ai-platform-ops
+```
 
 ## Repository Structure
 
 ```
 .
-├── .claude-plugin/
-│   └── plugin.json              # Defines all 3 plugins
-├── skills/
+├── plugins/
+│   ├── ai-operations/
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/
+│   │       ├── ai-cost-analysis/SKILL.md
+│   │       ├── ai-incident-triage/SKILL.md
+│   │       └── ai-agent-monitoring/SKILL.md
+│   │
+│   └── ai-assets/
+│       ├── .claude-plugin/plugin.json
+│       └── skills/
+│           ├── ai-prompt-library/SKILL.md
+│           └── ai-model-evaluation/SKILL.md
+│
+├── skills/                    # Original unified skills
 │   ├── ai-cost-analysis/SKILL.md
 │   ├── ai-incident-triage/SKILL.md
 │   ├── ai-agent-monitoring/SKILL.md
 │   ├── ai-prompt-library/SKILL.md
 │   └── ai-model-evaluation/SKILL.md
-├── port.yml                     # GitHub integration mapping
-└── README.md                    # This file
+│
+├── .claude-plugin/            # Unified plugin
+│   └── plugin.json
+│
+├── port.yml                   # GitHub integration mapping
+└── README.md                  # This file
 ```
 
-All plugins share the same skills directory and are defined together in the plugin manifest.
+## Plugin Distribution Strategy
+
+- **AI Operations (3 skills)**: Reactive, operational workflows for incident response and cost monitoring
+- **AI Assets (2 skills)**: Proactive asset management for templates and model quality
+- **AI Platform Ops (5 skills)**: Complete unified plugin with all capabilities
+
+Install individual plugins for focused use cases, or the unified plugin for complete functionality.
 
 ## Configuration
 
