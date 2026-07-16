@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Port.*list_entities",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Port query completed for ai-platform-ops'"
+          }
+        ]
+      }
+    ]
+  }
+}
