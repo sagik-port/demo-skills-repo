@@ -107,7 +107,7 @@ To find your credentials:
 3. Copy client ID and secret
 4. Add to settings.json
 
-## Support
+## Supports
 
 - Documentation: https://docs.getport.io
 - Issues: https://github.com/sagik-port/demo-skills-repo/issues
@@ -115,4 +115,4 @@ To find your credentials:
 
 ## License
 
-MIT
+MIT 
